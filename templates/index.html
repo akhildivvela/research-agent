@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="hero">
+      <section class="hero-copy">
+        <p class="eyebrow">Autonomous Research Studio</p>
+        <h1>Turn a rough topic into a polished research brief.</h1>
+        <p class="lede">
+          Plan sub-questions, search the web, synthesize findings, and generate
+          a structured markdown report from one focused prompt.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span>01</span>
+            <h2>Sharper planning</h2>
+            <p>Break broad ideas into focused questions before the search begins.</p>
+          </article>
+          <article class="feature-card">
+            <span>02</span>
+            <h2>Source-backed notes</h2>
+            <p>Capture concise findings with linked sources for each angle.</p>
+          </article>
+          <article class="feature-card">
+            <span>03</span>
+            <h2>Ready to share</h2>
+            <p>Get a clean markdown report you can copy into docs or a brief.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <p class="panel-kicker">Launch a run</p>
+          <h2>Research a topic</h2>
+        </div>
+
+        <form id="research-form" class="research-form">
+          <label for="topic">Topic</label>
+          <textarea
+            id="topic"
+            name="topic"
+            rows="5"
+            placeholder="Example: Competitive landscape of AI browser agents in 2026"
+          ></textarea>
+
+          <button id="submit-button" type="submit">
+            <span>Generate report</span>
+          </button>
+        </form>
+
+        <p id="status" class="status">Enter a topic to start the agent.</p>
+
+        <section id="result-card" class="result-card hidden">
+          <div class="result-header">
+            <h3>Generated report</h3>
+            <button id="copy-button" type="button" class="ghost-button">Copy markdown</button>
+          </div>
+          <pre id="result-output"></pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
